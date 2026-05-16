@@ -1,0 +1,75 @@
+# =============================================================================
+# invest-su — Financial News AI Agent
+# =============================================================================
+# Copy this file to .env and fill in all required values.
+# Never commit .env to version control.
+
+# -----------------------------------------------------------------------------
+# LLM APIs
+# -----------------------------------------------------------------------------
+# Groq — 완전 무료 tier, Llama 3.3 70B 사용
+# https://console.groq.com/ 에서 발급 (소셜 로그인 가능)
+GROQ_API_KEY=gsk_your_groq_api_key_here
+
+# -----------------------------------------------------------------------------
+# Market Data APIs
+# -----------------------------------------------------------------------------
+# FRED (Federal Reserve Economic Data) — completely free
+# https://fred.stlouisfed.org/docs/api/api_key.html
+FRED_API_KEY=your_fred_api_key_here
+
+# NewsAPI — free tier: 100 req/day
+# https://newsapi.org/register
+NEWS_API_KEY=
+
+# Polygon.io — optional, better quality news ($29/mo)
+# https://polygon.io/
+POLYGON_API_KEY=
+
+# -----------------------------------------------------------------------------
+# Database
+# -----------------------------------------------------------------------------
+# PostgreSQL with pgvector extension required
+# Local: postgresql+asyncpg://postgres:password@localhost:5432/invest_su
+# Supabase: postgresql+asyncpg://postgres:[password]@db.[ref].supabase.co:5432/postgres
+DATABASE_URL=postgresql+asyncpg://postgres:password@localhost:5432/invest_su
+
+# Sync URL for Alembic migrations (same DB, different driver)
+DATABASE_SYNC_URL=postgresql+psycopg2://postgres:password@localhost:5432/invest_su
+
+# -----------------------------------------------------------------------------
+# Cache
+# -----------------------------------------------------------------------------
+# Redis — local or Upstash (free tier available)
+# https://upstash.com/
+REDIS_URL=redis://localhost:6379/0
+
+# Redis key TTL in seconds (default: 7 days)
+REDIS_URL_TTL_SECONDS=604800
+
+# -----------------------------------------------------------------------------
+# Slack
+# -----------------------------------------------------------------------------
+# Bot token (xoxb-...) — requires channels:write, chat:write scopes
+# https://api.slack.com/apps
+SLACK_BOT_TOKEN=xoxb-...
+
+# Channel IDs (not names) for reliability
+SLACK_ALERT_CHANNEL_ID=C0000000000   # #market-alert — impact_score >= 4
+SLACK_DAILY_CHANNEL_ID=C0000000001   # #market-daily — morning/evening briefs
+SLACK_WEEKLY_CHANNEL_ID=C0000000002  # #market-weekly — trend reports
+
+# -----------------------------------------------------------------------------
+# Application
+# -----------------------------------------------------------------------------
+ENVIRONMENT=development   # development | production
+LOG_LEVEL=INFO            # DEBUG | INFO | WARNING | ERROR
+
+# Timezone for Korean market schedules
+TIMEZONE=Asia/Seoul
+
+# Analysis thresholds
+MIN_PRE_SCORE_FOR_LLM=3          # Only send to LLM if pre_score >= this
+MIN_IMPACT_SCORE_FOR_ALERT=4     # Slack immediate alert threshold
+SEMANTIC_DEDUP_THRESHOLD=0.92    # Cosine similarity threshold (higher = stricter)
+TREND_SURGE_RATIO_MIN=2.0        # Minimum surge ratio to be "trending"
